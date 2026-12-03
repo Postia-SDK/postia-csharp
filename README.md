@@ -1,5 +1,7 @@
 # Postia C# (.NET 8) SDK
 
+[![Official Postia SDK](https://img.shields.io/badge/Postia-Official%20SDK-000000?style=flat-square)](https://developers.postia.app/)
+
 Official .NET 8 client for the [Postia API](https://developers.postia.app/api/) built on `System.Net.Http` and `System.Text.Json` with zero external dependencies.
 
 ## Requirements
