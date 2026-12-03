@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Postia</RootNamespace>
+    <AssemblyName>Postia</AssemblyName>
+
+    <PackageId>Postia</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Postia</Authors>
+    <Company>Postia</Company>
+    <Description>Official .NET 8 SDK for the Postia API. Write, schedule, and publish social media posts from your own code.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://developers.postia.app</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Postia-SDK/postia-csharp</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="LICENSE" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>
