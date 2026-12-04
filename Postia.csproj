@@ -8,7 +8,7 @@
     <AssemblyName>Postia</AssemblyName>
 
     <PackageId>Postia</PackageId>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Authors>Postia</Authors>
     <Company>Postia</Company>
     <Description>Official .NET 8 SDK for the Postia API. Write, schedule, and publish social media posts from your own code.</Description>

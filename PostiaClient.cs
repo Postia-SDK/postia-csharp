@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Globalization;
 using System.Net.Http.Headers;
 using System.Text;
@@ -266,11 +267,21 @@ public sealed class PostiaClient : IDisposable
     public Task<JsonElement> GetAnalyticsAsync(
         int? days = null,
         string? channelId = null,
-        CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default,
+        IEnumerable<string>? channelIds = null,
+        IEnumerable<string>? networks = null,
+        DateTimeOffset? from = null,
+        DateTimeOffset? to = null)
     {
+        var ids = (channelId is null ? Enumerable.Empty<string>() : new[] { channelId })
+            .Concat(channelIds ?? Enumerable.Empty<string>()).ToList();
+        var nets = networks?.ToList();
         var query = BuildQuery(
             ("days", days?.ToString(CultureInfo.InvariantCulture)),
-            ("channel_id", channelId));
+            ("channel_id", ids.Count > 0 ? string.Join(",", ids) : null),
+            ("network", nets is { Count: > 0 } ? string.Join(",", nets) : null),
+            ("from", from?.ToString("o", CultureInfo.InvariantCulture)),
+            ("to", to?.ToString("o", CultureInfo.InvariantCulture)));
         return SendAsync(HttpMethod.Get, "/v1/analytics", query: query, cancellationToken: cancellationToken);
     }
 
@@ -424,7 +435,7 @@ public sealed class PostiaClient : IDisposable
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _apiKey);
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/problem+json"));
-        request.Headers.UserAgent.ParseAdd("postia-csharp/1.0.0");
+        request.Headers.UserAgent.ParseAdd("postia-csharp/1.1.0");
 
         if (!string.IsNullOrEmpty(idempotencyKey) &&
             (method == HttpMethod.Post || method == HttpMethod.Patch))
