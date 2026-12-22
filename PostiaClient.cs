@@ -263,7 +263,7 @@ public sealed class PostiaClient : IDisposable
     // Analytics
     // -------------------------------------------------------------------------
 
-    /// <summary>GET /v1/analytics — Fetches publishing results and audience series.</summary>
+    /// <summary>GET /v1/analytics — Fetches publishing results, audience series and post numbers (<c>posts</c>: views, reach, likes, comments, shares, saves and clicks, null when the network does not give a number).</summary>
     public Task<JsonElement> GetAnalyticsAsync(
         int? days = null,
         string? channelId = null,
@@ -435,7 +435,7 @@ public sealed class PostiaClient : IDisposable
         request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _apiKey);
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
         request.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue("application/problem+json"));
-        request.Headers.UserAgent.ParseAdd("postia-csharp/1.1.0");
+        request.Headers.UserAgent.ParseAdd("postia-csharp/1.2.0");
 
         if (!string.IsNullOrEmpty(idempotencyKey) &&
             (method == HttpMethod.Post || method == HttpMethod.Patch))
